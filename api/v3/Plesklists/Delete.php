@@ -7,7 +7,7 @@
  * @return array API result descriptor
  * @see civicrm_api3_create_success
  * @see civicrm_api3_create_error
- * @throws API_Exception
+ * @throws CRM_Core_Exception
  */
 function civicrm_api3_plesklists_Delete($params) {
   // The CiviCRM API expects an id in the $params for a delete operation.
