@@ -10,7 +10,7 @@
  * @return array API result descriptor
  * @see civicrm_api3_create_success
  * @see civicrm_api3_create_error
- * @throws API_Exception
+ * @throws CRM_Core_Exception
  */
 function civicrm_api3_plesklists_Create($params) {
   $custom_field_id = CRM_Core_BAO_Setting::getItem('plesklists', 'custom_field_id');
@@ -27,7 +27,7 @@ function civicrm_api3_plesklists_Create($params) {
     $search_params['group_id'] = $params['group_id'];
   }
   else {
-    throw API_Exception(ts('Please provide id, name or group_id.'));
+    throw CRM_Core_Exception(ts('Please provide id, name or group_id.'));
   }  
   $result = civicrm_api3('Plesklists', 'get', $search_params);
   
