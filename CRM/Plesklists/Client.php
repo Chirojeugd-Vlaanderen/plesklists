@@ -78,7 +78,6 @@ class CRM_Plesklists_Client {
     curl_setopt($curl, CURLOPT_POSTFIELDS, $request);
 
     $result = curl_exec($curl);
-    curl_close($curl);
 
     if ($result === FALSE) {
       throw new Exception("No reply from Plesk API.");
