@@ -31,7 +31,7 @@ function plesklists_civicrm_install() {
   _plesklists_civix_civicrm_install();
 
   // Create custom field on group
-  $group_result = civicrm_api3('CustomGroup', 'create', array(
+  $group_result = civicrm_api3('CustomGroup', 'create', [
     'sequential' => 1,
     'name' => 'group_plesklist_customfields',
     'title' => 'Plesklists custom fields',
@@ -39,7 +39,7 @@ function plesklists_civicrm_install() {
     'style' => 'Inline',
     'collapse_display' => 1,
     'is_active' => 1,
-    'api.CustomField.create' => array(
+    'api.CustomField.create' => [
       'custom_group_id' => '$value.id',
       'name' => 'group_plesklist_customfields_list',
       'label' => 'Plesk mailing list',
@@ -48,7 +48,7 @@ function plesklists_civicrm_install() {
       'weight' => 1,
       'is_active' => 1,
       'is_searchable' => 1,
-    )));
+    ]]);
   // I should probably handle errors here :-)
 
   $custom_field_id = $group_result['values'][0]['api.CustomField.create']['id'];
@@ -181,7 +181,7 @@ function _plesklists_civicrm_validateListName($list_name, $group_id) {
       return ts('Invalid mailing list name.');
     }
     try {
-      $result = civicrm_api3('Plesklists', 'get', array('name' => $list_name));
+      $result = civicrm_api3('Plesklists', 'get', ['name' => $list_name]);
     }
     catch (Exception $e) {
       return $e->getMessage();
@@ -192,14 +192,14 @@ function _plesklists_civicrm_validateListName($list_name, $group_id) {
     }   
     if ($result['count'] == 0) {
       return ts(
-          'List %1 does not exist on Plesk server.', array(1 => $list_name));
+          'List %1 does not exist on Plesk server.', [1 => $list_name]);
     }
 
     $existing_group_id = $result["values"][0]["group_id"];
     if (!empty($existing_group_id) && $existing_group_id != $group_id) {
       return ts(
           'Plesk mailing list %1 is already linked to group %2',
-          array(1 => $list_name, 2 => $result["values"][0]["group_id"]));
+          [1 => $list_name, 2 => $result["values"][0]["group_id"]]);
     }
 
     return NULL;

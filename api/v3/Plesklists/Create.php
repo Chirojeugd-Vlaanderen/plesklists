@@ -14,7 +14,7 @@
  */
 function civicrm_api3_plesklists_Create($params) {
   $custom_field_id = CRM_Core_BAO_Setting::getItem('plesklists', 'custom_field_id');
-  $search_params = array();
+  $search_params = [];
   
   // First check whether the list already exists.
   if (isset($params['id'])) {
@@ -46,15 +46,15 @@ function civicrm_api3_plesklists_Create($params) {
     // If the list was already linked to another group, delete the old
     // link first.
     if (isset($result_value["group_id"])) {
-      civicrm_api3('Group', 'create', array(
+      civicrm_api3('Group', 'create', [
         'id' => $result_value['group_id'],
         "custom_$custom_field_id" => '',
-      ));
+      ]);
     }
-    civicrm_api3('Group', 'create', array(
+    civicrm_api3('Group', 'create', [
       'id' => $params['group_id'],
       "custom_$custom_field_id" => $result_value['name'],
-    ));
+    ]);
     $result_value["group_id"] = $params["group_id"];
   }
 

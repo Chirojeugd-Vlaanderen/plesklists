@@ -27,13 +27,13 @@ class CRM_Plesklists_Form_PleskSettings extends CRM_Core_Form {
       ts('Plesk password') // field label
     );
 
-    $this->addButtons(array(
-      array(
+    $this->addButtons([
+      [
         'type' => 'submit',
         'name' => ts('Submit'),
         'isDefault' => TRUE,
-      ),
-    ));
+      ],
+    ]);
 
     // export form elements
     $this->assign('elementNames', $this->getRenderableElementNames());
@@ -45,12 +45,12 @@ class CRM_Plesklists_Form_PleskSettings extends CRM_Core_Form {
     $vals = $this->controller->exportValues($this->_name);
 
     // Configure plesklists using the API.
-    civicrm_api3('Plesklists', 'configure', array(
+    civicrm_api3('Plesklists', 'configure', [
       'sequential' => 1,
       'host' => $vals['plesk_host'],
       'login' => $vals['plesk_login'],
       'password' => $vals['plesk_password'],
-    ));
+    ]);
   }
 
   /**
@@ -63,7 +63,7 @@ class CRM_Plesklists_Form_PleskSettings extends CRM_Core_Form {
     // auto-rendered in the loop -- such as "qfKey" and "buttons".  These
     // items don't have labels.  We'll identify renderable by filtering on
     // the 'label'.
-    $elementNames = array();
+    $elementNames = [];
     foreach ($this->_elements as $element) {
       /** @var HTML_QuickForm_Element $element */
       $label = $element->getLabel();

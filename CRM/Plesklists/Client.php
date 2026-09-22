@@ -97,10 +97,10 @@ class CRM_Plesklists_Client {
    * @return array
    */
   private function _getHeaders() {
-    $headers = array(
+    $headers = [
       "Content-Type: text/xml",
       "HTTP_PRETTY_PRINT: TRUE",
-    );
+    ];
 
     if ($this->_secretKey) {
       $headers[] = "KEY: $this->_secretKey";
