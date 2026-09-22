@@ -16,21 +16,21 @@ function civicrm_api3_plesklists_Delete($params) {
   $custom_field_id = CRM_Core_BAO_Setting::getItem('plesklists', 'custom_field_id');
   $custom_field_name = "custom_$custom_field_id";
 
-  $civi_api_result = civicrm_api3('Plesklists', 'get', array(
+  $civi_api_result = civicrm_api3('Plesklists', 'get', [
     'id' => $params["id"],
     // W00t! We can do chaining ;-)  
-    'api.Group.get' => array("return" => $custom_field_name),
-  ));
+    'api.Group.get' => ["return" => $custom_field_name],
+  ]);
   
   if ($civi_api_result["count"] > 0) {
     $plesk_list = CRM_Utils_Array::first($civi_api_result["values"]);
     foreach ($plesk_list['api.Group.get']['values'] as $group) {
       // There really should be no more than one group that's attached
       // to a plesk list. But you never know - therefore 'foreach'.
-      civicrm_api3('Group', 'create', array(
+      civicrm_api3('Group', 'create', [
         "id" => $group['id'],
         "$custom_field_name" => '',
-      ));            
+      ]);
     }
     CRM_Plesklists_Helper::getInstance()->deleteList($plesk_list['name']);
   }

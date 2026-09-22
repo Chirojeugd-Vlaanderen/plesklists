@@ -35,18 +35,18 @@ class CRM_Plesklists_Helper {
    */
   public function getListGroups() {
     $custom_field_id = CRM_Core_BAO_Setting::getItem('plesklists', 'custom_field_id');
-    $api_result = civicrm_api3('Group', 'get', array(
+    $api_result = civicrm_api3('Group', 'get', [
       'sequential' => 1,
       'return' => "id,custom_$custom_field_id",
-      "custom_$custom_field_id" => array('IS NOT NULL' => 1),
-    ));
+      "custom_$custom_field_id" => ['IS NOT NULL' => 1],
+    ]);
 
     // As long as CRM-16036 is not fixed, the API call above will return all
     // CiviCRM groups, even those where the custom field is not set.
     // But the 'isValidListName' check below will ignore empty strings
     // anyway, so this is not really a problem.
 
-    $result = array();
+    $result = [];
 
     foreach ($api_result['values'] as $val) {
       if ($this->isValidListName($val["custom_$custom_field_id"])) {
@@ -71,14 +71,14 @@ class CRM_Plesklists_Helper {
    * Only a very limited subset of the default API filters is supported ATM.
    */
   public function filterLists($lists, $params) {
-    $list_keys = array(
+    $list_keys = [
       "id" => 1,
       "name" => 1,
       "group_id" => 1,
-    );
+    ];
     $filters = array_intersect_key($params, $list_keys);
 
-    $result = array();
+    $result = [];
     foreach ($lists as $list_id => $list) {
       $ok = TRUE;
       foreach ($filters as $key => $value) {
@@ -119,13 +119,13 @@ class CRM_Plesklists_Helper {
    * @return array
    */
   public function getGroupEmails($group_id) {
-    $api_result = civicrm_api3('Contact', 'get', array(
+    $api_result = civicrm_api3('Contact', 'get', [
       'sequential' => 1,
       'return' => 'email,is_opt_out',
       'group' => $group_id,
-    ));
+    ]);
 
-    $result = array();
+    $result = [];
 
     foreach ($api_result['values'] as $val) {
       if ($val['is_opt_out'] == 0) {
@@ -174,10 +174,10 @@ class CRM_Plesklists_Helper {
    */
   public function createList($name, $admin_email, $password) {
     $id = $this->list_access->createList($name, $admin_email, $password);
-    return array(
+    return [
       'id' => $id,
       'name' => $name
-    );
+    ];
   }
 
   /**
@@ -215,7 +215,7 @@ class CRM_Plesklists_Helper {
     }
     // prevent script injection:
     $clean_list_name = htmlspecialchars($list_name);
-    $clean_emails = array();
+    $clean_emails = [];
 
     foreach ($emails as $email) {
       // prevent script injection:
@@ -237,7 +237,7 @@ class CRM_Plesklists_Helper {
     }    
     // prevent script injection:
     $clean_list_name = htmlspecialchars($list_name);
-    $clean_emails = array();
+    $clean_emails = [];
 
     foreach ($emails as $email) {
       // prevent script injection:

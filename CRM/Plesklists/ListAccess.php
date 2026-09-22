@@ -43,7 +43,7 @@ class CRM_Plesklists_ListAccess {
 EOF;
 
     $data = $this->pleskApi($request);
-    $result = array();
+    $result = [];
 
     // I suspect that there are better ways to parse the response...
     $plesk_result = (array)($data->maillist->{'get-list'});
@@ -51,7 +51,7 @@ EOF;
     foreach ($plesk_result["result"] as $list_object) {
       $id = CRM_Utils_Array::first((array)($list_object->id));
       $name = CRM_Utils_Array::first((array)($list_object->name));
-      $result[$id] = array("id" => $id, "name" => $name);
+      $result[$id] = ["id" => $id, "name" => $name];
     }
     return $result;
   }
